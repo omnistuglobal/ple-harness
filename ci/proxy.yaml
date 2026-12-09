@@ -4,7 +4,11 @@ model_list:
   - {model_name: gemma-4-26b-judge, litellm_params: {model: gemini/gemma-4-26b-a4b-it, api_key: os.environ/GEMINI_API_KEY}}
 litellm_settings:
   drop_params: true
-  num_retries: 6
+  num_retries: 10
   request_timeout: 900
 general_settings:
   master_key: os.environ/MODEL_PROXY_KEY
+router_settings:
+  num_retries: 10
+  retry_after: 20
+  timeout: 900
