@@ -25,7 +25,8 @@ jobs:
         run: |
           echo "MODEL_PROXY_KEY=$(openssl rand -hex 24)" >> $GITHUB_ENV
           export MODEL_PROXY_KEY=$(grep ^MODEL_PROXY_KEY $GITHUB_ENV | cut -d= -f2)
-          nohup litellm --config entry/ci/proxy.yaml --host 0.0.0.0 --port 4000 > proxy.log 2>&1 &
+          nohup litellm --config entry/ci/proxy.yaml --host 0.0.0.0 --port 4001 > proxy.log 2>&1 &
+          nohup python3 entry/ci/retry_proxy.py > retry.log 2>&1 &
           sleep 25; tail -3 proxy.log
       - name: Run dev tasks
         env:
