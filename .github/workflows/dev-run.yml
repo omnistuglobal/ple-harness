@@ -31,7 +31,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           MODEL_PROXY_URL: http://localhost:4000
-          JUDGE_MODEL: gemini-3.8-flash-judge
+          JUDGE_MODEL: gemma-4-26b-judge
         run: |
           cd ple && uv sync -q
           git -C ../entry config user.email ci@example.com && git -C ../entry config user.name ci
