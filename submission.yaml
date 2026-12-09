@@ -13,7 +13,7 @@
 # limitations under the License.
 
 name: omnistu-pi-baseline
-model_api: google-cloud/gemini-3.8-flash
+model_api: google-cloud/gemma-4-26b
 install: >-
   npm ci --prefix {src} --no-fund --no-audit
   && uv venv --python 3.12 /opt/harness/venv
