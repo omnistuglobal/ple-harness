@@ -1,0 +1,46 @@
+name: dev-run
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: comma-separated dev task ids
+        default: data-center-site-model,engineers-estimate-check
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: entry}
+      - uses: actions/checkout@v4
+        with: {repository: google-research/ple, path: ple}
+      - uses: astral-sh/setup-uv@v5
+      - name: Install harbor and proxy
+        run: |
+          uv tool install harbor==0.20.0 --with websockets
+          uv tool install 'litellm[proxy]' 
+      - name: Start proxy
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          echo "MODEL_PROXY_KEY=$(openssl rand -hex 24)" >> $GITHUB_ENV
+          export MODEL_PROXY_KEY=$(grep ^MODEL_PROXY_KEY $GITHUB_ENV | cut -d= -f2)
+          nohup litellm --config entry/ci/proxy.yaml --host 0.0.0.0 --port 4000 > proxy.log 2>&1 &
+          sleep 25; tail -3 proxy.log
+      - name: Run dev tasks
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL_PROXY_URL: http://localhost:4000
+          JUDGE_MODEL: gemini-3.8-flash-judge
+        run: |
+          cd ple && uv sync -q
+          git -C ../entry config user.email ci@example.com && git -C ../entry config user.name ci
+          uv run python eval/run.py ../entry --tasks "${{ inputs.tasks }}" --trials 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run
+          path: |
+            entry/artifacts
+            ple/runs
+            proxy.log
