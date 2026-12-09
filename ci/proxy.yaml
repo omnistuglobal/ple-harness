@@ -1,6 +1,6 @@
 # LiteLLM proxy for CI: serves the model names the kit expects from the free Google AI Studio API.
 model_list:
-  - {model_name: gemini-3.8-flash, litellm_params: {model: gemini/gemma-4-26b-a4b-it, api_key: os.environ/GEMINI_API_KEY}}
+  - {model_name: gemma-4-26b, litellm_params: {model: gemini/gemma-4-26b-a4b-it, api_key: os.environ/GEMINI_API_KEY}}
   - {model_name: gemma-4-26b-judge, litellm_params: {model: gemini/gemma-4-26b-a4b-it, api_key: os.environ/GEMINI_API_KEY}}
 litellm_settings:
   drop_params: true
