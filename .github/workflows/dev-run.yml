@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
-        with: {path: entry}
+        with: {path: entry, fetch-depth: 0}
       - uses: actions/checkout@v4
         with: {repository: google-research/ple, path: ple}
       - uses: astral-sh/setup-uv@v5
